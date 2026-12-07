@@ -1,0 +1,21 @@
+version: 2
+# ONE update PR a month for everything below, merged by a person: nothing merges itself. A fix for a
+# known vulnerability still comes on its own as soon as it is published. Base images stay pinned by
+# digest; Dependabot moves the digest when the image is rebuilt for security fixes.
+multi-ecosystem-groups:
+  all:
+    schedule: {interval: monthly}
+updates:
+  - package-ecosystem: npm
+    directories: [/, /api]
+    multi-ecosystem-group: all
+    patterns: ["*"]
+
+  # Node stays on 24 (LTS): a new major is a deliberate move, tested on its own.
+  - package-ecosystem: docker
+    directories: [/, /api]
+    ignore:
+      - dependency-name: node
+        update-types: [version-update:semver-major]
+    multi-ecosystem-group: all
+    patterns: ["*"]
